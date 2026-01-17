@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="src/style.css" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>command-invoker-api-experiment</title>
+  </head>
+  <body>
+    <button type="button" commandfor="myPopover" command="show-modal">
+      Open popover
+    </button>
+    <dialog id="myPopover" class="card">
+      <h1>Hello world</h1>
+      <p>
+        Porta morbi vestibulum, inceptos hac arcu donec. Mollis eget faucibus,
+        nostra eu, etiam hac scelerisque aliquet id fringilla per. Elementum
+        eget vulputate, rutrum quis, habitant nam interdum augue senectus velit.
+        Tortor vestibulum massa volutpat, donec hac malesuada, varius ac sit
+        faucibus orci dictumst. Malesuada blandit curae, primis lacinia,
+        pulvinar sapien curabitur inceptos at. Sem vitae fames, erat litora,
+        eget habitant netus torquent eros augue.
+      </p>
+      <button type="button" commandfor="myPopover" command="close">
+        Close
+      </button>
+      <button
+        type="button"
+        commandfor="customCommandPopup"
+        command="show-popover"
+      >
+        See custom commands
+      </button>
+
+      <div popover id="customCommandPopup">
+        <h1>Another dialog</h1>
+        <p>This is another dialog to test custom commands.</p>
+        <button
+          type="button"
+          commandfor="customCommandPopup"
+          command="hide-popover"
+        >
+          Close
+        </button>
+        <button
+          type="button"
+          commandfor="customCommandPopup"
+          command="--rotate"
+        >
+          Rotate
+        </button>
+        <button type="button" commandfor="popup3" command="show-modal">
+          See popup3
+        </button>
+
+        <dialog id="popup3">
+          <h1>Popup 3</h1>
+          <p>This is popup 3.</p>
+          <button type="button" commandfor="popup3" command="close">
+            Close
+          </button>
+        </dialog>
+      </div>
+    </dialog>
+    <script>
+      // Intentional spaghetti code.
+      [customCommandPopup, myPopover, popup3].map((el, idx) =>
+        el.addEventListener("command", (event) => {
+          console.log(event.command);
+          if (event.command === "--rotate") {
+            const rotation = el.style.transform;
+            if (rotation && rotation.includes("15deg")) {
+              el.style.transform = "rotate(0deg)";
+              return;
+            }
+            el.style.transform = `rotate(${idx % 2 === 0 ? 15 : 0}deg)`;
+          }
+        }),
+      );
+    </script>
+  </body>
+</html>
